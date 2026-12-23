@@ -1263,9 +1263,24 @@
  .lumi-sleigh-flight{width:185px;height:62px;bottom:16%;animation-duration:19s}
 }
 @media(prefers-reduced-motion:reduce){.lumi-festive-snow,.lumi-sleigh-flight,.lumi-festive-tree .bulb{animation:none!important}}
+
+/* Shared winter treatment across the complete preview page */
+body{background-color:#f5ede3}
+body::before{content:"";position:fixed;z-index:0;pointer-events:none;left:-8%;bottom:-7vh;width:116%;height:22vh;border-radius:50% 50% 0 0/34% 34% 0 0;background:linear-gradient(180deg,#fff 0%,#f7fbff 42%,#dceaf2 100%);box-shadow:0 -10px 32px rgba(255,255,255,.55);opacity:.96}
+body::after{content:"";position:fixed;z-index:0;pointer-events:none;left:30%;bottom:-10vh;width:90%;height:19vh;border-radius:55% 55% 0 0/38% 38% 0 0;background:linear-gradient(180deg,#fff 0%,#edf5fa 70%,#d7e7f0 100%);opacity:.88}
+body>*{position:relative}
+nav,.hero,.section,.container,footer,.phone-float,.whatsapp-float{position:relative;z-index:1}
+.hero{min-height:clamp(680px,78vh,900px);padding:6rem clamp(1.25rem,5vw,5rem) 8rem;background-size:cover!important;background-position:center center!important}
+.hero::before{background:linear-gradient(90deg,rgba(248,240,230,.78) 0%,rgba(248,240,230,.52) 38%,rgba(248,240,230,.08) 100%),linear-gradient(180deg,rgba(255,255,255,.02),rgba(245,237,227,.12) 75%,rgba(245,237,227,.35))}
+.lumi-global-snow{position:fixed;inset:0;z-index:1001;pointer-events:none;overflow:hidden}
+.lumi-global-snow i{position:absolute;top:-24px;left:var(--x);color:#fff;text-shadow:0 1px 5px rgba(85,110,125,.42);font-style:normal;font-size:var(--s);opacity:var(--o);animation:lumi-global-fall var(--d) linear var(--delay) infinite}
+@keyframes lumi-global-fall{to{transform:translate3d(var(--drift),110vh,0) rotate(280deg)}}
+@media(max-width:650px){.hero{min-height:clamp(650px,82svh,790px);padding:5rem 1rem 8rem;background-position:52% center!important}.hero::before{background:linear-gradient(180deg,rgba(248,240,230,.44),rgba(248,240,230,.2) 48%,rgba(245,237,227,.38))}body::before{height:16vh}body::after{height:13vh;left:18%}}
+@media(prefers-reduced-motion:reduce){.lumi-global-snow{display:none!important}}
 </style>
 </head>
-<body>
+<body><div class="lumi-global-snow" aria-hidden="true" id="lumi-global-snow"></div>
+
 <!-- Navigation -->
 <nav>
 <div class="nav-container">
@@ -1570,5 +1585,6 @@
 
 
 <script src="https://www.lumiskinandhairclinic.com/lumi-animations.js" defer></script>
+<script>(function(){var root=document.getElementById('lumi-global-snow');if(!root||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var chars=['❄','❅','✧','✦'];for(var i=0;i<42;i++){var f=document.createElement('i');f.textContent=chars[i%chars.length];f.style.setProperty('--x',((i*29)%100)+'%');f.style.setProperty('--s',(9+(i%5)*3)+'px');f.style.setProperty('--o',(0.38+(i%5)*0.1).toFixed(2));f.style.setProperty('--d',(12+(i%9)*2)+'s');f.style.setProperty('--delay',(-i%19)+'s');f.style.setProperty('--drift',((i%2?1:-1)*(12+i%38))+'px');root.appendChild(f)}})();</script>
 </body>
 </html>
