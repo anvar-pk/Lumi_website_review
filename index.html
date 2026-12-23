@@ -1,26 +1,40 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173c32">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#173c32">
 <title>Lumi Christmas Preview</title>
-<link rel="stylesheet" href="preview-assets/preview.css">
-<link rel="stylesheet" href="preview-assets/lumi-christmas.css">
-<script defer src="preview-assets/lumi-christmas.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff;font-family:Arial,sans-serif}
+.live-site{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;background:#fff;z-index:1}
+.preview-ribbon{position:fixed;z-index:20;top:env(safe-area-inset-top,0);left:0;width:100%;min-height:25px;padding:5px 8px;text-align:center;background:#173c32;color:#fff;font:700 9px/1.2 Arial,sans-serif;letter-spacing:.1em}
+.festive-overlay{position:fixed;inset:0;z-index:15;overflow:hidden;pointer-events:none}
+.sleigh-run{position:absolute;top:17%;left:-190px;white-space:nowrap;font-size:clamp(27px,5vw,48px);filter:drop-shadow(0 4px 5px #173c3250);animation:sleigh-cross 17s linear infinite}
+.christmas-tree{position:absolute;right:clamp(7px,2.5vw,32px);bottom:clamp(30px,5vh,55px);width:clamp(100px,17vw,165px);height:clamp(160px,27vh,245px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;filter:drop-shadow(0 6px 7px #102c2550)}
+.tree-star{font-size:clamp(23px,3vw,34px);line-height:1.1;animation:star-glow 1.6s ease-in-out infinite alternate}
+.tree-layer{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1vw,12px);height:26%;margin-top:-5px;border-radius:50% 50% 18% 18%;background:linear-gradient(110deg,#075236,#159653 58%,#06442e);box-shadow:inset 0 5px 12px #ffffff30,0 3px 5px #102c2530;font-size:clamp(11px,1.8vw,20px)}
+.layer-one{width:46%}.layer-two{width:72%}.layer-three{width:100%}
+.tree-trunk{height:14px;width:16%;background:linear-gradient(90deg,#633b25,#a66a39,#59351f)}
+.tree-gift{font-size:clamp(16px,2vw,23px);margin-top:2px}
+.snow-layer{position:fixed;inset:0;z-index:16;pointer-events:none;overflow:hidden}
+.snowflake{position:absolute;top:-25px;color:#e8f7ff;text-shadow:0 1px 4px #477b9b80;animation:snow-fall linear infinite}
+.preview-footnote{position:fixed;z-index:22;left:8px;bottom:8px;max-width:75%;padding:6px 9px;border-radius:5px;background:#173c32e8;color:#fff;font:9px/1.3 Arial,sans-serif}
+@keyframes sleigh-cross{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 420px))}}
+@keyframes star-glow{from{filter:drop-shadow(0 0 2px #ffd65c);transform:scale(.94)}to{filter:drop-shadow(0 0 13px #ffeaa2);transform:scale(1.12)}}
+@keyframes snow-fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+@media(max-width:600px){.sleigh-run{top:20%;font-size:30px;animation-duration:15s}.christmas-tree{right:5px;bottom:40px;width:102px;height:158px}.preview-footnote{font-size:8px;max-width:72%}}
+@media(prefers-reduced-motion:reduce){.sleigh-run,.tree-star,.snowflake{animation:none!important}}
+</style>
 </head>
-<body class="preview-page">
-<div class="preview-ribbon">CHRISTMAS EFFECT PREVIEW · LIVE LUMI SITE SHOWN BELOW</div>
-<iframe class="live-site" title="Lumi Skin and Hair Clinic website preview" src="https://www.lumiskinandhairclinic.com/"></iframe>
+<body>
+<div class="preview-ribbon">LUMI · FESTIVE WEBSITE PREVIEW</div>
+<iframe class="live-site" title="Lumi Skin and Hair Clinic live website preview" src="https://www.lumiskinandhairclinic.com/"></iframe>
 <div class="festive-overlay" aria-hidden="true">
-  <div class="sleigh-run" aria-label="Animated Santa sleigh">🦌 🛷🎅</div>
-  <div class="christmas-tree">
-    <div class="tree-star">⭐</div>
-    <div class="tree-layer layer-one">🔴 🟡 🔵</div>
-    <div class="tree-layer layer-two">🟣 🟢 🟠</div>
-    <div class="tree-layer layer-three">🔵 🔴 🟡</div>
-    <div class="tree-trunk"></div>
-    <div class="tree-gift">🎁 🎁</div>
-  </div>
+<div class="sleigh-run">🦌 🛷🎅</div>
+<div class="christmas-tree"><div class="tree-star">⭐</div><div class="tree-layer layer-one">🔴 🟡</div><div class="tree-layer layer-two">🟣 🟢 🟠</div><div class="tree-layer layer-three">🔵 🔴 🟡</div><div class="tree-trunk"></div><div class="tree-gift">🎁 🎁</div></div>
 </div>
-<div class="preview-footnote">Visual preview only · Your production website and booking system are unchanged</div>
-</body>
-</html>
+<div class="snow-layer" id="snow" aria-hidden="true"></div>
+<div class="preview-footnote">Preview only · Live Lumi website and bookings are unchanged</div>
+<script>
+(function(){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var box=document.getElementById('snow');for(var i=0;i<42;i++){var f=document.createElement('span');f.className='snowflake';f.textContent=i%5===0?'❄':'•';f.style.left=(i*23%100)+'%';f.style.fontSize=(8+i%9)+'px';f.style.opacity=(.35+(i%5)*.12).toFixed(2);f.style.animationDuration=(9+i%11)+'s';f.style.animationDelay=(-i%17)+'s';f.style.setProperty('--drift',((i%2?1:-1)*(15+i%45))+'px');box.appendChild(f)}})();
+</script>
+</body></html>
