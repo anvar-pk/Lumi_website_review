@@ -6,3 +6,6 @@ GitHub Pages is deployed from the GitHub Actions workflow in `.github/workflows/
 
 
 The current preview overlays animated snowfall, a colourful Christmas tree, and a Santa sleigh on the existing Lumi homepage in an isolated frame.
+
+
+Mobile preview layout corrected: festive styling is embedded in index.html so it does not depend on external stylesheet loading.
