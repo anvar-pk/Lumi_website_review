@@ -1,40 +1,78 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#173c32">
-<title>Lumi Christmas Preview</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7eee5">
+<title>Lumi Festive Preview</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff;font-family:Arial,sans-serif}
 .live-site{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;background:#fff;z-index:1}
-.preview-ribbon{position:fixed;z-index:20;top:env(safe-area-inset-top,0);left:0;width:100%;min-height:25px;padding:5px 8px;text-align:center;background:#173c32;color:#fff;font:700 9px/1.2 Arial,sans-serif;letter-spacing:.1em}
 .festive-overlay{position:fixed;inset:0;z-index:15;overflow:hidden;pointer-events:none}
-.sleigh-run{position:absolute;top:17%;left:-190px;white-space:nowrap;font-size:clamp(27px,5vw,48px);filter:drop-shadow(0 4px 5px #173c3250);animation:sleigh-cross 17s linear infinite}
-.christmas-tree{position:absolute;right:clamp(7px,2.5vw,32px);bottom:clamp(30px,5vh,55px);width:clamp(100px,17vw,165px);height:clamp(160px,27vh,245px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;filter:drop-shadow(0 6px 7px #102c2550)}
-.tree-star{font-size:clamp(23px,3vw,34px);line-height:1.1;animation:star-glow 1.6s ease-in-out infinite alternate}
-.tree-layer{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1vw,12px);height:26%;margin-top:-5px;border-radius:50% 50% 18% 18%;background:linear-gradient(110deg,#075236,#159653 58%,#06442e);box-shadow:inset 0 5px 12px #ffffff30,0 3px 5px #102c2530;font-size:clamp(11px,1.8vw,20px)}
-.layer-one{width:46%}.layer-two{width:72%}.layer-three{width:100%}
-.tree-trunk{height:14px;width:16%;background:linear-gradient(90deg,#633b25,#a66a39,#59351f)}
-.tree-gift{font-size:clamp(16px,2vw,23px);margin-top:2px}
+.sleigh-flight{position:absolute;top:clamp(85px,14vh,155px);left:-680px;width:min(640px,82vw);height:auto;animation:sleigh-cross 19s linear infinite;filter:drop-shadow(0 8px 8px #40231535)}
+.sleigh-flight svg{display:block;width:100%;height:auto;overflow:visible}
+.sleigh-trail{stroke-dasharray:3 13;animation:trail-flow 2.2s linear infinite}
+.tree-scene{position:absolute;right:clamp(5px,2vw,30px);bottom:clamp(25px,5vh,55px);width:clamp(112px,18vw,190px);height:clamp(185px,30vh,290px);filter:drop-shadow(0 8px 10px #42271945)}
+.tree-top{position:absolute;top:0;left:0;width:100%;text-align:center;color:#d5a64e;font-size:clamp(22px,3vw,36px);animation:star-glow 1.8s ease-in-out infinite alternate}
+.pine{position:absolute;left:50%;transform:translateX(-50%);height:0;width:0;border-left:var(--w) solid transparent;border-right:var(--w) solid transparent;border-bottom:var(--h) solid #176044;filter:drop-shadow(0 3px 1px #0d3d2b)}
+.pine.one{top:22%;--w:25px;--h:65px}.pine.two{top:36%;--w:42px;--h:82px}.pine.three{top:52%;--w:59px;--h:93px}
+.bulb{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--c);left:var(--x);top:var(--y);box-shadow:0 0 9px 3px var(--glow);animation:twinkle 1.3s ease-in-out infinite alternate}
+.tree-trunk{position:absolute;left:46%;bottom:8%;width:15px;height:25px;background:linear-gradient(90deg,#60351f,#a86a3c,#5b321d)}
+.gift{position:absolute;bottom:0;width:31px;height:25px;background:#9e352b;border:2px solid #d7a650;box-shadow:inset 0 0 0 5px #b94535}
+.gift:before{content:"";position:absolute;left:11px;top:-3px;width:5px;height:27px;background:#e4bf72}.gift:after{content:"";position:absolute;left:7px;top:-8px;width:14px;height:8px;border:2px solid #e4bf72;border-radius:50%}
+.gift.g1{left:9%}.gift.g2{right:7%;background:#b77a36}
 .snow-layer{position:fixed;inset:0;z-index:16;pointer-events:none;overflow:hidden}
-.snowflake{position:absolute;top:-25px;color:#e8f7ff;text-shadow:0 1px 4px #477b9b80;animation:snow-fall linear infinite}
-.preview-footnote{position:fixed;z-index:22;left:8px;bottom:8px;max-width:75%;padding:6px 9px;border-radius:5px;background:#173c32e8;color:#fff;font:9px/1.3 Arial,sans-serif}
-@keyframes sleigh-cross{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 420px))}}
-@keyframes star-glow{from{filter:drop-shadow(0 0 2px #ffd65c);transform:scale(.94)}to{filter:drop-shadow(0 0 13px #ffeaa2);transform:scale(1.12)}}
+.snowflake{position:absolute;top:-25px;color:#fff;text-shadow:0 1px 5px #8f766780;animation:snow-fall linear infinite}
+.preview-footnote{position:fixed;z-index:22;left:8px;bottom:8px;max-width:68%;padding:6px 9px;border-radius:5px;background:#593522df;color:#fff;font:9px/1.3 Arial,sans-serif}
+@keyframes sleigh-cross{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 760px))}}
+@keyframes trail-flow{to{stroke-dashoffset:-64}}
+@keyframes star-glow{from{filter:drop-shadow(0 0 2px #d8a84f);transform:scale(.94)}to{filter:drop-shadow(0 0 13px #ffe7a1);transform:scale(1.12)}}
+@keyframes twinkle{from{filter:brightness(.75)}to{filter:brightness(1.8)}}
 @keyframes snow-fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
-@media(max-width:600px){.sleigh-run{top:20%;font-size:30px;animation-duration:15s}.christmas-tree{right:5px;bottom:40px;width:102px;height:158px}.preview-footnote{font-size:8px;max-width:72%}}
-@media(prefers-reduced-motion:reduce){.sleigh-run,.tree-star,.snowflake{animation:none!important}}
+@media(max-width:600px){.sleigh-flight{top:105px;width:310px;animation-duration:16s}.tree-scene{right:4px;bottom:42px;width:108px;height:175px}.pine.one{--w:20px;--h:48px}.pine.two{--w:33px;--h:65px}.pine.three{--w:47px;--h:75px}.preview-footnote{font-size:8px;max-width:65%}}
+@media(prefers-reduced-motion:reduce){.sleigh-flight,.tree-top,.bulb,.snowflake{animation:none!important}}
 </style>
 </head>
 <body>
-<div class="preview-ribbon">LUMI · FESTIVE WEBSITE PREVIEW</div>
-<iframe class="live-site" title="Lumi Skin and Hair Clinic live website preview" src="https://www.lumiskinandhairclinic.com/"></iframe>
+<iframe class="live-site" title="Lumi Skin and Hair Clinic website preview" src="https://www.lumiskinandhairclinic.com/"></iframe>
 <div class="festive-overlay" aria-hidden="true">
-<div class="sleigh-run">🦌 🛷🎅</div>
-<div class="christmas-tree"><div class="tree-star">⭐</div><div class="tree-layer layer-one">🔴 🟡</div><div class="tree-layer layer-two">🟣 🟢 🟠</div><div class="tree-layer layer-three">🔵 🔴 🟡</div><div class="tree-trunk"></div><div class="tree-gift">🎁 🎁</div></div>
+<div class="sleigh-flight">
+<svg viewBox="0 0 650 190" role="img" aria-label="Santa in a sleigh pulled by reindeer">
+<defs><linearGradient id="sleighGold" x2="0" y2="1"><stop stop-color="#f7d98b"/><stop offset="1" stop-color="#a76a2c"/></linearGradient><linearGradient id="sleighRed" x2="0" y2="1"><stop stop-color="#c94c3b"/><stop offset="1" stop-color="#70251f"/></linearGradient></defs>
+<path class="sleigh-trail" d="M15 151 Q150 118 295 145 T620 120" fill="none" stroke="#e6bd72" stroke-width="4" opacity=".85"/>
+<g fill="none" stroke="#75451f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M350 93 Q420 65 474 88 Q500 100 516 81 M470 87 Q500 68 530 76"/>
+<path d="M477 88 L493 44 L510 28 M493 44 L482 24 M493 44 L508 15 M520 80 L535 42 L552 29 M535 42 L528 20 M535 42 L551 14"/>
+</g>
+<g fill="#9a6335" stroke="#5b381f" stroke-width="3" stroke-linejoin="round">
+<path d="M464 69 Q483 51 504 64 L515 81 L500 94 L477 91 Z"/><path d="M489 64 L495 43 L508 38 L511 54 L504 68 Z"/><path d="M498 42 L491 28 L497 23 L504 39 M504 41 L516 28 L520 32 L510 48"/><path d="M515 81 L520 117 L514 119 L505 91 M479 88 L474 118 L468 118 L469 86"/><path d="M511 75 Q528 71 535 79 L527 86 L514 85"/>
+<path d="M543 61 Q562 43 581 57 L593 75 L579 87 L555 83 Z"/><path d="M567 56 L574 36 L587 32 L590 48 L581 61 Z"/><path d="M578 35 L571 21 L577 16 L584 32 M584 34 L597 21 L601 25 L590 42"/><path d="M589 73 L596 108 L590 110 L579 84 M557 80 L552 110 L546 110 L548 78"/>
+</g>
+<g fill="#f2d3a3"><circle cx="505" cy="53" r="3"/><circle cx="582" cy="45" r="3"/></g>
+<g stroke="#75451f" stroke-width="3" fill="none"><path d="M508 78 Q540 96 559 73 M588 70 Q610 84 625 61"/></g>
+<g>
+<path d="M105 112 Q122 76 174 80 L255 91 Q278 95 294 117 L276 143 L130 143 Q101 137 105 112Z" fill="url(#sleighRed)" stroke="#6e2b20" stroke-width="5"/>
+<path d="M117 113 Q180 126 276 117" fill="none" stroke="url(#sleighGold)" stroke-width="7"/>
+<path d="M95 144 Q170 168 292 145 Q315 139 326 151 Q292 179 172 174 Q113 170 85 154" fill="none" stroke="url(#sleighGold)" stroke-width="8" stroke-linecap="round"/>
+<path d="M127 91 L139 64 L156 89 M155 88 L173 59 L190 91" fill="#d9a451" stroke="#75451f" stroke-width="4"/>
+<path d="M151 79 Q154 43 187 44 Q216 47 220 81 L211 106 L165 106Z" fill="#f2c6a2" stroke="#6e3925" stroke-width="3"/>
+<circle cx="188" cy="43" r="20" fill="#f2c6a2" stroke="#6e3925" stroke-width="3"/>
+<path d="M167 42 Q166 14 193 17 Q217 18 211 46 Q196 31 167 42" fill="#b52f29" stroke="#76241f" stroke-width="3"/>
+<path d="M164 25 Q181 4 207 18 L215 29 L170 32Z" fill="#b52f29"/><circle cx="207" cy="19" r="8" fill="#fff4df"/>
+<path d="M169 60 Q190 52 211 67 L228 103 L165 105Z" fill="#b52f29" stroke="#76241f" stroke-width="3"/>
+<path d="M211 70 Q230 56 240 70 L231 87 L216 85" fill="#f2c6a2" stroke="#6e3925" stroke-width="3"/>
+<path d="M230 75 L245 57 L253 61 L244 82" fill="#f2c6a2" stroke="#6e3925" stroke-width="3"/>
+<path d="M142 83 Q158 65 173 83 L176 95 L147 98Z" fill="#e7c47a"/>
+<path d="M122 85 L137 69 L152 85 L139 101Z M143 78 L159 62 L175 79 L159 96Z" fill="#d9a451" stroke="#75451f" stroke-width="2"/>
+<circle cx="192" cy="43" r="2.5" fill="#38251c"/>
+</g>
+<g fill="#e7bd69"><circle cx="116" cy="122" r="4"/><circle cx="274" cy="126" r="4"/><circle cx="297" cy="145" r="3"/></g>
+<path d="M292 110 Q366 91 457 95" stroke="#9b682e" stroke-width="3" fill="none"/>
+</svg>
+</div>
+<div class="tree-scene"><div class="tree-top">✦</div><div class="pine one"></div><div class="pine two"></div><div class="pine three"></div><i class="bulb" style="--x:35%;--y:39%;--c:#d83c32;--glow:#f66"></i><i class="bulb" style="--x:65%;--y:49%;--c:#f3c65d;--glow:#ffe39a"></i><i class="bulb" style="--x:28%;--y:64%;--c:#d83c32;--glow:#f66"></i><i class="bulb" style="--x:72%;--y:71%;--c:#e9c46a;--glow:#ffe39a"></i><i class="bulb" style="--x:47%;--y:82%;--c:#f5e8d0;--glow:#fff"></i><div class="tree-trunk"></div><div class="gift g1"></div><div class="gift g2"></div></div>
 </div>
 <div class="snow-layer" id="snow" aria-hidden="true"></div>
-<div class="preview-footnote">Preview only · Live Lumi website and bookings are unchanged</div>
+<div class="preview-footnote">Festive preview only · Live Lumi site unchanged</div>
 <script>
-(function(){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var box=document.getElementById('snow');for(var i=0;i<42;i++){var f=document.createElement('span');f.className='snowflake';f.textContent=i%5===0?'❄':'•';f.style.left=(i*23%100)+'%';f.style.fontSize=(8+i%9)+'px';f.style.opacity=(.35+(i%5)*.12).toFixed(2);f.style.animationDuration=(9+i%11)+'s';f.style.animationDelay=(-i%17)+'s';f.style.setProperty('--drift',((i%2?1:-1)*(15+i%45))+'px');box.appendChild(f)}})();
+(function(){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var box=document.getElementById('snow');for(var i=0;i<44;i++){var f=document.createElement('span');f.className='snowflake';f.textContent=i%5===0?'❄':'•';f.style.left=(i*23%100)+'%';f.style.fontSize=(8+i%9)+'px';f.style.opacity=(.3+(i%5)*.12).toFixed(2);f.style.animationDuration=(9+i%11)+'s';f.style.animationDelay=(-i%17)+'s';f.style.setProperty('--drift',((i%2?1:-1)*(15+i%45))+'px');box.appendChild(f)}})();
 </script>
 </body></html>
