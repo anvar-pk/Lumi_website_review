@@ -9,3 +9,6 @@ The current preview overlays animated snowfall, a colourful Christmas tree, and 
 
 
 Mobile preview layout corrected: festive styling is embedded in index.html so it does not depend on external stylesheet loading.
+
+
+The sleigh is now a custom vector illustration animated across the screen; no emoji sleigh is used.
