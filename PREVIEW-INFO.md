@@ -1,0 +1,5 @@
+# Lumi website review preview
+
+This repository hosts an isolated visual preview only. It does not connect to the production website, appointment booking, patient registration, admin tools, or Google Apps Script.
+
+GitHub Pages is deployed from the GitHub Actions workflow in `.github/workflows/pages.yml`.
